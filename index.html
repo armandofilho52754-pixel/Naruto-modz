@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARUTO MODZ</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:#fff;
+}
+
+.box{
+    width:350px;
+    padding:25px;
+    background:#151515;
+    border-radius:25px;
+    box-shadow:0 0 30px #FFD700;
+    text-align:center;
+}
+
+.logo{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    box-shadow:0 0 20px #FFD700;
+}
+
+h1{
+    color:#FFD700;
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+    background:#FFD700;
+    color:#000;
+    cursor:pointer;
+}
+
+#keyBox{
+    margin-top:20px;
+    padding:15px;
+    background:#222;
+    border-radius:15px;
+    font-size:20px;
+    word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<img src="ZW.png" class="logo">
+
+<h1>NARUTO MODZ</h1>
+
+<button onclick="gerarKey()">GERAR KEY</button>
+
+<div id="keyBox">
+Nenhuma Key gerada
+</div>
+
+<button onclick="copiarKey()">COPIAR KEY</button>
+
+<button onclick="abrirGrupo()">GRUPO NO WHATSAPP</button>
+
+</div>
+
+<script>
+
+let keyAtual = "";
+
+const keys = [
+"NARUTO-X7A9-P2K1",
+"NARUTO-M4D8-Q7L2",
+"NARUTO-B9R3-T6Y5",
+"NARUTO-H2K7-W8P4",
+"NARUTO-J5N1-X3C9",
+"NARUTO-Z8V2-M6D7",
+"NARUTO-Q4L9-A1R8",
+"NARUTO-T7P3-K5N2",
+"NARUTO-F8X4-J9M1",
+"NARUTO-C6R2-H7V5",
+"NARUTO-Y1K8-P4D3",
+"NARUTO-W5M7-T2L9",
+"NARUTO-G3N6-X8R1",
+"NARUTO-D9P4-C7K2",
+"NARUTO-L2V8-F5M3",
+"NARUTO-R7J1-W4N6",
+"NARUTO-K9T2-Y3P8",
+"NARUTO-X5D7-Q1L4",
+"NARUTO-M8C3-H6R2",
+"NARUTO-P4N9-Z7K1",
+"NARUTO-V2L5-T8D3",
+"NARUTO-A7R4-M1X9",
+"NARUTO-F3K8-P6N2",
+"NARUTO-J9W1-C5L7",
+"NARUTO-Q2D6-Y8R4"
+];
+
+let indice = 0;
+
+function gerarKey(){
+    keyAtual = keys[indice];
+    indice++;
+
+    if(indice >= keys.length){
+        indice = 0;
+    }
+
+    document.getElementById("keyBox").innerText = keyAtual;
+}
+
+function copiarKey(){
+
+    if(keyAtual === ""){
+        alert("Gere uma key primeiro");
+        return;
+    }
+
+    navigator.clipboard.writeText(keyAtual);
+    alert("Key copiada com sucesso!");
+}
+
+function abrirGrupo(){
+    window.open(
+        "https://whatsapp.com/channel/0029Vb75k9f5Ui2UNDDCVK3u",
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
