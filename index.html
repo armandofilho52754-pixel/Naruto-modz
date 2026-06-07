@@ -69,7 +69,7 @@ button{
 
 <div class="box">
 
-<img src="ZW.png" class="logo">
+<img src="ZW.png" class="logo" alt="Logo Naruto Modz">
 
 <h1>NARUTO MODZ</h1>
 
@@ -89,55 +89,37 @@ Nenhuma Key gerada
 
 let keyAtual = "";
 
-// Lista com as 25 Novas Keys Atualizadas
 const keys = [
-"NARUTO-V4K9-W1M8",
-"NARUTO-Z7X2-P5L3",
-"NARUTO-R8D6-N9Q1",
-"NARUTO-T3C7-Y4J2",
-"NARUTO-M5B1-H8F6",
-"NARUTO-L9P3-G2K7",
-"NARUTO-F6X8-V1R4",
-"NARUTO-K2N5-M7D9",
-"NARUTO-Q4W1-P8T3",
-"NARUTO-J7L9-C3B5",
-"NARUTO-Y2R6-H5X1",
-"NARUTO-D8M3-Z4K9",
-"NARUTO-W1V7-N2P6",
-"NARUTO-G5T9-Q8L4",
-"NARUTO-B3F2-M6R7",
-"NARUTO-H9K4-X1D5",
-"NARUTO-P2N8-C7W3",
-"NARUTO-L6J1-Y9T4",
-"NARUTO-V3R7-M5K2",
-"NARUTO-Z8D4-P1Q9",
-"NARUTO-X5C2-F7N3",
-"NARUTO-T9B6-W1L8",
-"NARUTO-M4H7-K3V5",
-"NARUTO-Q1P8-J6X2",
-"NARUTO-G7R3-D4N9"
+    // --- Suas 25 Keys Originais ---
+    "NARUTO-X7A9-P2K1", "NARUTO-M4D8-Q7L2", "NARUTO-B9R3-T6Y5", "NARUTO-H2K7-W8P4", "NARUTO-J5N1-X3C9",
+    "NARUTO-Z8V2-M6D7", "NARUTO-Q4L9-A1R8", "NARUTO-T7P3-K5N2", "NARUTO-F8X4-J9M1", "NARUTO-C6R2-H7V5",
+    "NARUTO-Y1K8-P4D3", "NARUTO-W5M7-T2L9", "NARUTO-G3N6-X8R1", "NARUTO-D9P4-C7K2", "NARUTO-L2V8-F5M3",
+    "NARUTO-R7J1-W4N6", "NARUTO-K9T2-Y3P8", "NARUTO-X5D7-Q1L4", "NARUTO-M8C3-H6R2", "NARUTO-P4N9-Z7K1",
+    "NARUTO-V2L5-T8D3", "NARUTO-A7R4-M1X9", "NARUTO-F3K8-P6N2", "NARUTO-J9W1-C5L7", "NARUTO-Q2D6-Y8R4",
+    // --- 25 Novas Keys Adicionadas ---
+    "NARUTO-E4F9-Z2M8", "NARUTO-U7Y1-P6C3", "NARUTO-O9L4-K8V2", "NARUTO-S2D6-N1X7", "NARUTO-A5T8-J3R9",
+    "NARUTO-I3W7-H5M1", "NARUTO-N8P2-F4K6", "NARUTO-M1V9-Q7L3", "NARUTO-C6X5-T2R8", "NARUTO-Y4N3-Z9D1",
+    "NARUTO-K7R8-B5P2", "NARUTO-W2M6-L1V9", "NARUTO-D5H1-X3T7", "NARUTO-R9K4-C8N2", "NARUTO-F1L7-P5D9",
+    "NARUTO-P8V3-J6M4", "NARUTO-T4X9-Q2R7", "NARUTO-L3N5-H8K1", "NARUTO-Z6D2-M9C5", "NARUTO-V9R7-Y1P4",
+    "NARUTO-B2M8-T4X3", "NARUTO-X8K1-N7D6", "NARUTO-Q5P9-F3V2", "NARUTO-H1L4-W6R8", "NARUTO-J7C2-Z5M9"
 ];
 
-let indice = 0;
-
 function gerarKey(){
-    keyAtual = keys[indice];
-    indice++;
-
-    if(indice >= keys.length){
-        indice = 0;
-    }
-
+    // Gera um número aleatório entre 0 e o tamanho total do array de keys
+    const indiceAleatorio = Math.floor(Math.random() * keys.length);
+    
+    // Seleciona a key baseada no número sorteado
+    keyAtual = keys[indiceAleatorio];
+    
+    // Mostra na tela
     document.getElementById("keyBox").innerText = keyAtual;
 }
 
 function copiarKey(){
-
     if(keyAtual === ""){
-        alert("Gere uma key primeiro");
+        alert("Gere uma key primeiro!");
         return;
     }
-
     navigator.clipboard.writeText(keyAtual);
     alert("Key copiada com sucesso!");
 }
